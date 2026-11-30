@@ -15,3 +15,21 @@ const horoscopeData = {
   ],
   luckyColors: ["Gold", "Lavender", "Emerald"]
 };
+
+// Selects and returns a random item from the array
+function getRandomItem(array) {
+  const randomIndex = Math.floor(Math.random() * array.length);
+  return array[randomIndex];
+}
+
+const randomSign = getRandomItem(horoscopeData.zodiacSigns);
+const randomPrediction = getRandomItem(horoscopeData.predictions);
+const randomAdvice = getRandomItem(horoscopeData.advice);
+const randomLuckyColor = getRandomItem(horoscopeData.luckyColors);
+
+console.log(`Your zodiac sign is ${randomSign}, and your predictions today are ${randomPrediction}, and here console.log(`
+Your zodiac sign is ${randomSign}.
+Today's prediction: ${randomPrediction}
+Advice: ${randomAdvice}
+Lucky color: ${randomLuckyColor}
+`);
