@@ -3,7 +3,20 @@ console.log("Hello, horoscope!");
 
 // Stores the data used to generate horoscope messages.
 const horoscopeData = {
-  zodiacSigns: ["Aries", "Taurus", "Gemini"],
+  zodiacSigns: [
+  "Aries",
+  "Taurus",
+  "Gemini",
+  "Cancer",
+  "Leo",
+  "Virgo",
+  "Libra",
+  "Scorpio",
+  "Sagittarius",
+  "Capricorn",
+  "Aquarius",
+  "Pisces"
+  ],
   predictions: [
     "A new opportunity may appear in your career.",
     "An unexpected conversation could bring clarity.",
