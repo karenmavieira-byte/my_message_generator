@@ -1,6 +1,10 @@
 
 console.log("Hello, horoscope!");
 
+const zodiacDropdown = document.getElementById("sign-select");
+const horoscopeButton = document.getElementById("generate-btn");
+const horoscopeResult = document.getElementById("horoscope-result");
+
 // Stores the data used to generate horoscope messages.
 const horoscopeData = {
   zodiacSigns: [
@@ -36,27 +40,31 @@ function getRandomItem(array) {
   return array[randomIndex];
 }
 
-const randomPrediction = getRandomItem(horoscopeData.predictions);
-const randomAdvice = getRandomItem(horoscopeData.advice);
-const randomLuckyColor = getRandomItem(horoscopeData.luckyColors);
 
-// Ask the user for their zodiac sign.
-const userSign = prompt("What is your sign?");
-const normalizedSign = userSign.toLowerCase();
+horoscopeButton.addEventListener("click", function () {
+  const userSign = zodiacDropdown.value.toLowerCase();
+  const isValidSign = horoscopeData.zodiacSigns.map(sign => sign.toLowerCase()).includes(userSign);
 
-// Check the user's answer.
-const isValidSign = horoscopeData.zodiacSigns.map(sign => sign.toLowerCase()).includes(normalizedSign);
+// Check if the user selected a zodiac sign.
+  if (userSign === ""){
+    alert("Please select a zodiac sign.");
+    return;
+  }
+  if (!isValidSign){
+    alert("Please select a zodiac sign.");
+    return;
+  }
 
-if (isValidSign) {
-console.log(`
-Your zodiac sign is ${userSign}.
-Today's prediction: ${randomPrediction}
-Advice: ${randomAdvice}
-Lucky color: ${randomLuckyColor}
-`);
-} else {
-  console.log("Invalid zodiac sign.");
-};
+  const randomPrediction = getRandomItem(horoscopeData.predictions);
+  const randomAdvice = getRandomItem(horoscopeData.advice);
+  const randomLuckyColor = getRandomItem(horoscopeData.luckyColors);
 
+  horoscopeResult.innerHTML = `
+  <h2>${userSign.charAt(0).toUpperCase() + userSign.slice(1)} Horoscope</h2>
+  <p>Your prediction: ${randomPrediction}</p>
+  <p>Advice: ${randomAdvice}</p>
+  <p>Lucky Color: ${randomLuckyColor}</p>`;
+
+});
 
 
