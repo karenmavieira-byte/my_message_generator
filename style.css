@@ -1,0 +1,47 @@
+body {
+  background:
+  radial-gradient(circle, white 1px, transparent 1px),
+  linear-gradient(135deg, #080b20, #17102e, #080b20);
+  background-size: 250px 250px, cover;
+  color: #ffff;
+  font-family: monospace;
+  margin: 0;
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+} 
+
+h1 {
+  text-align: center;
+  font-size: 2.5rem;
+}
+
+#sign-select {
+  background-color: #17102e;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+button {
+  cursor: pointer;
+  background-color: blueviolet;
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  padding: 10px;
+
+  box-shadow: 0 4px 0 #4b167e;
+  transition: all 0.15s ease;
+}
+
+button:hover {
+  background: darkblue;
+}
+
+button:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #4b167e;
+}
